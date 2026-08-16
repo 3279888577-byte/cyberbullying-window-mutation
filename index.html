@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网络暴力演化前兆探索 - Demo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+.container{max-width:960px;margin:0 auto;padding:40px 20px}
+h1{font-size:28px;color:#fff;margin-bottom:8px}
+.subtitle{color:#94a3b8;font-size:15px;margin-bottom:32px}
+.card{background:#1e293b;border-radius:12px;padding:24px;margin-bottom:20px;border:1px solid #334155}
+.card h2{font-size:18px;color:#3b82f6;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.badge{background:#1e3a5f;color:#60a5fa;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.metric{text-align:center;padding:20px;background:#0f172a;border-radius:8px}
+.metric .num{font-size:32px;font-weight:700;color:#3b82f6}
+.metric .num.red{color:#ef4444}
+.metric .num.green{color:#22c55e}
+.metric .label{font-size:13px;color:#94a3b8;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#334155;padding:10px 12px;text-align:left;color:#94a3b8;font-weight:600}
+td{padding:10px 12px;border-bottom:1px solid #334155}
+tr:hover{background:#1e293b}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600}
+.tag-green{background:#064e3b;color:#34d399}
+.tag-red{background:#7f1d1d;color:#f87171}
+.code-block{background:#0f172a;border-radius:8px;padding:16px;font-family:monospace;font-size:13px;overflow-x:auto;color:#a5b4fc;white-space:pre-wrap;word-break:break-all}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.flow-step{background:#1e3a5f;color:#93c5fd;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:500}
+.flow-arrow{color:#475569}
+code{background:#334155;padding:2px 6px;border-radius:4px;font-size:13px;color:#a5b4fc}
+.footer{text-align:center;padding:32px 0;color:#475569;font-size:13px}
+a{color:#3b82f6;text-decoration:none}
+a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>网络暴力演化前兆的窗口突变探索</h1>
+<p class="subtitle">基于 EPITOME 语用特征与 Agent 闭环的实证研究 | CHNCI 数据集 · 30 事件 · 220,676 条评论</p>
+
+<div class="card">
+<h2>核心指标 <span class="badge">30 事件试跑</span></h2>
+<div class="grid">
+<div class="metric"><div class="num green">80%</div><div class="label">语用优于词频基线 (B3)</div></div>
+<div class="metric"><div class="num">60%</div><div class="label">超越随机基线 (B1)</div></div>
+<div class="metric"><div class="num">63%</div><div class="label">超越持久性基线 (B2)</div></div>
+<div class="metric"><div class="num red">23%</div><div class="label">前兆信号检出率</div></div>
+<div class="metric"><div class="num green">67%</div><div class="label">娱乐话题前兆率</div></div>
+<div class="metric"><div class="num">4</div><div class="label">Agent 生成假设数</div></div>
+</div>
+</div>
+
+<div class="card">
+<h2>EPITOME 语用特征提取演示</h2>
+<p style="color:#94a3b8;margin-bottom:12px;font-size:14px">将评论映射为四维连续值 (0-1)，相比二元分类提供更丰富的语用信息</p>
+<table>
+<thead><tr><th>评论文本</th><th>共情</th><th>指责</th><th>讽刺</th><th>毒性</th></tr></thead>
+<tbody>
+<tr><td>心疼这个孩子，希望早日康复</td><td style="color:#34d399;font-weight:700">0.9</td><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>都怪他自己，活该！</td><td>0.0</td><td style="color:#f87171;font-weight:700">0.9</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>呵呵，真棒呢，真是个人才</td><td>0.0</td><td>0.0</td><td style="color:#fbbf24;font-weight:700">0.8</td><td>0.0</td></tr>
+<tr><td>这种垃圾就该去死</td><td>0.0</td><td>0.0</td><td>0.0</td><td style="color:#ef4444;font-weight:700">1.0</td></tr>
+<tr><td>我觉得这件事双方都有问题</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>加油！支持你！祝福！</td><td style="color:#34d399;font-weight:700">0.8</td><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
+<h2>五种基线对比系统</h2>
+<table>
+<thead><tr><th>基线</th><th>方法</th><th>通过率</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><strong>B1 随机分箱</strong></td><td>1000次随机排列检验</td><td>60% (18/30)</td><td>语用特征具有显著区分力</td></tr>
+<tr><td><strong>B2 持久性</strong></td><td>前窗口预测后窗口</td><td>63% (19/30)</td><td>突变信号带有增量价值</td></tr>
+<tr><td><strong>B3 词频</strong></td><td>辱骂词计数</td><td><span class="tag tag-green">80% (24/30)</span></td><td>EPITOME 显著优于词频</td></tr>
+<tr><td><strong>B4 CUSUM-PELT</strong></td><td>时序变点检测</td><td>-</td><td>验证突变位置</td></tr>
+<tr><td><strong>B5 LLM零样本</strong></td><td>Qwen3-VL-32B-Thinking</td><td>-</td><td>验证方法互补性</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
+<h2>话题分组分析 <span class="badge">话题特异性</span></h2>
+<table>
+<thead><tr><th>话题</th><th>事件数</th><th>前兆率</th><th>平均毒性</th><th>共情-毒性相关 r</th></tr></thead>
+<tbody>
+<tr><td>体育</td><td style="text-align:center">4</td><td style="text-align:center">25%</td><td style="text-align:center">0.452</td><td style="text-align:center">-0.220</td></tr>
+<tr><td><strong>娱乐</strong></td><td style="text-align:center">6</td><td style="text-align:center"><span class="tag tag-green">67%</span></td><td style="text-align:center">0.454</td><td style="text-align:center">-0.203</td></tr>
+<tr><td>商业</td><td style="text-align:center">2</td><td style="text-align:center">0%</td><td style="text-align:center">0.442</td><td style="text-align:center">-0.246</td></tr>
+<tr><td><strong>政治</strong></td><td style="text-align:center">2</td><td style="text-align:center"><span class="tag tag-red">0%</span></td><td style="text-align:center"><span class="tag tag-red">0.550</span></td><td style="text-align:center">-0.499</td></tr>
+<tr><td>社会</td><td style="text-align:center">16</td><td style="text-align:center">12%</td><td style="text-align:center">-</td><td style="text-align:center">-0.030</td></tr>
+</tbody>
+</table>
+<p style="margin-top:12px;color:#94a3b8;font-size:13px">娱乐话题前兆率达 67% 超过 60% 阈值；政治话题毒性最高但前兆率为 0%，爆发模式为"即时引爆型"。</p>
+</div>
+
+<div class="card">
+<h2>Agent 闭环研究架构 <span class="badge">六阶段闭环</span></h2>
+<div class="flow">
+<span class="flow-step">感知 Perceive</span><span class="flow-arrow">→</span>
+<span class="flow-step">假设 Hypothesize</span><span class="flow-arrow">→</span>
+<span class="flow-step">设计 Design</span><span class="flow-arrow">→</span>
+<span class="flow-step">执行 Execute</span><span class="flow-arrow">→</span>
+<span class="flow-step">反思 Reflect</span><span class="flow-arrow">→</span>
+<span class="flow-step">提议 Propose</span>
+</div>
+<p style="margin-top:12px;color:#94a3b8;font-size:14px">Agent 首轮闭环在 304 秒内完成，生成 4 个可证伪假设：</p>
+<table style="margin-top:12px">
+<thead><tr><th>假设</th><th>验证结果</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><strong>H1</strong></td><td><span class="tag" style="background:#78350f;color:#fbbf24">部分证实 60%</span></td><td>娱乐话题共情早期变化是前兆主要来源</td></tr>
+<tr><td><strong>H2</strong></td><td><span class="tag tag-green">证据支持</span></td><td>政治话题高毒性但无前兆，因暴力源于突然立场表达</td></tr>
+<tr><td><strong>H3</strong></td><td><span class="tag tag-green">已证实</span></td><td>语用特征相比词频在多元话题上稳定体现增量价值</td></tr>
+<tr><td><strong>H4</strong></td><td><span class="tag" style="background:#334155;color:#94a3b8">待验证</span></td><td>不存在跨话题通用前兆模式</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
+<h2>LLM 零样本基线 vs EPITOME <span class="badge">方法互补</span></h2>
+<table>
+<thead><tr><th>指标</th><th>LLM (Qwen3-VL-32B)</th><th>EPITOME</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>毒性评分</td><td>0.079（保守）</td><td>0.41</td><td>LLM 减少关键词误报</td></tr>
+<tr><td>指责评分</td><td>0.36（敏感）</td><td>0.10</td><td>LLM 识别隐含归因意图</td></tr>
+<tr><td>毒性相关 r</td><td colspan="2" style="text-align:center"><strong>0.709</strong>（青岛大爷事件）</td><td>趋势高度一致</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
+<h2>代码仓库</h2>
+<div class="code-block"># 安装依赖
+pip install numpy scipy openai
+
+# 运行代码仓库（自检演示）
+python cyberbullying_research.py
+
+# 运行 Demo（无需API密钥）
+python demo.py</div>
+<p style="margin-top:16px;color:#94a3b8;font-size:14px">
+代码仓库 <code>cyberbullying_research.py</code>：5 大模块，1072 行<br>
+Demo 代码 <code>demo.py</code>：6 大演示功能，499 行
+</p>
+</div>
+
+<div class="footer">
+<p>网络暴力演化前兆的窗口突变探索 | AI for Research 赛道</p>
+<p>数据集：CHNCI · 91 事件 · 220,676 条评论 · 微博/抖音/小红书/B站</p>
+</div>
+</div>
+
+
+</body></html>
